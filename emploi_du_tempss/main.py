@@ -1,4 +1,4 @@
-"""Données d'exemple du site (créées au premier lancement, si la base est vide)."""
+
 
 from classes.utilisateur import Utilisateur
 from classes.administrateur import Administrateur
@@ -43,7 +43,7 @@ def remplir_donnees(nom_db):
     ajout.ajouter_utilisateur(Etudiant(
         None, "Lahlou", "Rayane", "rayane.lahlou", h("rayane.lahlou.12345"), "G2", "Informatique"))
 
-    # séances à placer (sans salle ni horaire) : le site les place via « Générer »
+   
     for mat, ens, grp in [("Python", "sara.bennani", "G1"), ("Python", "sara.bennani", "G2"),
                           ("SQL", "mehdi.idrissi", "G1"), ("SQL", "mehdi.idrissi", "G2"),
                           ("Reseaux", "mehdi.idrissi", "G1"), ("Reseaux", "mehdi.idrissi", "G2")]:
