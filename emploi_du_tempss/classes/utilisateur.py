@@ -8,7 +8,7 @@ class Utilisateur:
         self.nom = nom
         self.prenom = prenom
         self.identifiant = identifiant
-        self.mot_de_passe = mot_de_passe_hache   # hash bcrypt (bytes)
+        self.mot_de_passe = mot_de_passe_hache   
         self.role = role
 
     @staticmethod
@@ -32,7 +32,7 @@ class Utilisateur:
         if self.identifiant != identifiant:
             return False
         hache = self.mot_de_passe
-        if isinstance(hache, str):          # au cas où la base renvoie du texte
+        if isinstance(hache, str):          
             hache = hache.encode('utf-8')
         return bcrypt.checkpw(mot_de_passe.encode('utf-8'), hache)
 
