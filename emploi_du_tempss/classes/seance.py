@@ -1,7 +1,5 @@
 class Seance:
-    """Références utilisées partout (base, algo, interface) :
-    enseignant = identifiant, salle = numéro, matiere/groupe/filiere = nom.
-    Heures au format "HH:MM"."""
+    
 
     def __init__(self, id, matiere, enseignant, groupe, filiere,
                  salle=None, jour=None, heure_debut=None, heure_fin=None):
@@ -40,7 +38,7 @@ class Seance:
         self.jour = nouveau_jour
 
     def chevauche(self, autre):
-        """True si les deux séances se croisent (même jour, heures qui se recouvrent)."""
+        
         valeurs = (self.jour, self.heure_debut, self.heure_fin,
                    autre.jour, autre.heure_debut, autre.heure_fin)
         if None in valeurs:
