@@ -4,12 +4,12 @@ class Reservation:
                  date=None, motif=""):
 
         self.id = id
-        self.enseignant = enseignant        # identifiant
-        self.salle = salle                  # numéro de salle
+        self.enseignant = enseignant       
+        self.salle = salle                  
         self.jour = jour
         self.heure_debut = heure_debut
         self.heure_fin = heure_fin
-        self.date = date                    # ex. "2026-12-15" (séance ponctuelle)
+        self.date = date                    
         self.motif = motif
         self.statut = "En attente"
 
