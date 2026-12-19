@@ -1,6 +1,4 @@
-"""Liaison base de données <-> classes <-> algorithmes.
-La base renvoie des dictionnaires ; ici on les transforme en objets (Salle, Seance...)
-et on sauvegarde les résultats de l'algo dans la base."""
+
 
 from classes.administrateur import Administrateur
 from classes.disponibilite import Disponibilite
@@ -17,7 +15,7 @@ from database.supprimer_db import supprimerdb
 from backend.controller import generer_planning, reajuster_planning
 
 
-# ---------- base -> objets ----------
+
 def charger_salles(lecture):
     salles = []
     for r in lecture.get_salles():
@@ -52,7 +50,7 @@ def charger_reservations(lecture, statut=None):
 
 
 def charger_dicos(lecture):
-    """effectifs {nom_groupe: nb} et équipements {nom_matière: [noms]} pour l'algo."""
+   
     effectifs = {g["nom"]: g["nombre_etudiants"] for g in lecture.get_groupes()}
     equipements = {}
     for m in lecture.get_matieres():
@@ -62,7 +60,7 @@ def charger_dicos(lecture):
 
 
 def construire_utilisateur(ligne):
-    """Ligne de la table utilisateur (dict) -> Administrateur / Enseignant / Etudiant."""
+  
     base = (ligne["id"], ligne["nom"], ligne["prenom"], ligne["identifiant"],
             ligne["mot_de_passe_hash"])
     if ligne["role"] == "Administrateur":
@@ -73,7 +71,7 @@ def construire_utilisateur(ligne):
 
 
 def connecter(lecture, identifiant, mot_de_passe):
-    """Retourne l'objet utilisateur si les identifiants sont bons, sinon None."""
+    
     ligne = lecture.get_utilisateur_identifiant(identifiant)
     if not ligne:
         return None
@@ -81,9 +79,9 @@ def connecter(lecture, identifiant, mot_de_passe):
     return utilisateur if utilisateur.verifier_identifiants(identifiant, mot_de_passe) else None
 
 
-# ---------- objets -> base ----------
+
 def sauvegarder_planning(nom_db, planning, non_placees=(), message=None):
-    """Remplace les séances de la base par le planning (placées + non placées)."""
+    
     supprimerdb(nom_db).vider_seances()
     ajout = ajoutdb(nom_db)
     for s in list(planning) + list(non_placees):
@@ -93,7 +91,7 @@ def sauvegarder_planning(nom_db, planning, non_placees=(), message=None):
 
 
 def generer_et_sauvegarder(nom_db):
-    """Charge tout, génère l'emploi du temps, sauvegarde. Retourne (planning, non_placees)."""
+   
     lecture = lecturedb(nom_db)
     salles = charger_salles(lecture)
     seances = charger_seances(lecture)
@@ -107,8 +105,7 @@ def generer_et_sauvegarder(nom_db):
 
 
 def signaler_indisponibilite_et_reajuster(nom_db, identifiant, jour, heure_debut, heure_fin):
-    """Un enseignant signale une indisponibilité : on l'enregistre puis on replace
-    automatiquement les séances touchées. Retourne (déplacées, non_placées)."""
+   
     ajoutdb(nom_db).ajouter_disponibilite(
         Disponibilite(None, identifiant, jour, heure_debut, heure_fin, False))
 
@@ -129,17 +126,16 @@ def signaler_indisponibilite_et_reajuster(nom_db, identifiant, jour, heure_debut
     return deplacees, non_placees
 
 
-# ---------- réservations, export, statistiques (utilisés par l'interface) ----------
+
 def decider_reservation(nom_db, id_reservation, accepter):
-    """L'admin accepte ou refuse une réservation. Avant d'accepter, on vérifie que la
-    salle est vraiment libre. Retourne (ok, message)."""
+   
     from backend.recherche_salles import rechercher_salles_libres
     from database.modifier_db import modifierdb
 
     lecture = lecturedb(nom_db)
     res = [r for r in charger_reservations(lecture) if r.id == id_reservation]
     if not res:
-        return False, "Réservation introuvable."
+        return False,
     r = res[0]
 
     if accepter:
@@ -158,7 +154,7 @@ def decider_reservation(nom_db, id_reservation, accepter):
 
 
 def exporter_planning(nom_db, chemin, groupe=None, filiere=None):
-    """Exporte vers .csv / .xlsx / .pdf selon l'extension de `chemin`."""
+   
     from backend import export
     seances = [s for s in charger_seances(lecturedb(nom_db)) if s.est_planifiee()]
     if filiere:
