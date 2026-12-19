@@ -1,10 +1,10 @@
 class Disponibilite:
-    """disponible=False signifie : l'enseignant est INDISPONIBLE sur ce créneau."""
+    
 
     def __init__(self, id, enseignant, jour, heure_debut, heure_fin, disponible):
 
         self.id = id
-        self.enseignant = enseignant        # identifiant de l'enseignant
+        self.enseignant = enseignant       
         self.jour = jour
         self.heure_debut = heure_debut
         self.heure_fin = heure_fin
