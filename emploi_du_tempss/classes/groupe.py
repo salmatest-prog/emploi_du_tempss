@@ -6,7 +6,7 @@ class Groupe:
         self.nom = nom
         self.niveau = niveau
         self.nombre_etudiants = nombre_etudiants
-        self.filiere_nom = filiere_nom      # même nom de champ que dans la base
+        self.filiere_nom = filiere_nom     
 
     def afficher_infos(self):
         print("Nom :", self.nom)
