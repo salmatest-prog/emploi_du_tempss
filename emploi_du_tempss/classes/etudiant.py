@@ -9,8 +9,8 @@ class Etudiant(Utilisateur):
 
         super().__init__(id, nom, prenom, identifiant, mot_de_passe_hache, role="Etudiant")
 
-        self.groupe = groupe        # nom du groupe
-        self.filiere = filiere      # nom de la filière
+        self.groupe = groupe        
+        self.filiere = filiere     
 
     def consulter_emploi_du_temps(self, liste_seances, choix="groupe"):
         resultat = []
@@ -22,8 +22,7 @@ class Etudiant(Utilisateur):
         return resultat
 
     def consulter_modifications(self, liste_modifications=None):
-        """Retourne les dernières modifications de l'emploi du temps
-        (liste lue dans la base par main.py / l'interface)."""
+
         return list(liste_modifications or [])
 
     def rechercher_salles_libres(self, liste_salles, liste_seances, jour,
