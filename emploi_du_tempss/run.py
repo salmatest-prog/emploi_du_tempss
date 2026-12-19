@@ -1,7 +1,4 @@
-"""Lance le site :  python3 run.py   puis ouvrir  http://127.0.0.1:8000
 
-Premier lancement : des données d'exemple sont créées si la base est vide.
-Pour repartir de zéro, supprimez le fichier emploi.db."""
 
 from database.connexion import CHEMIN_PAR_DEFAUT
 from web import create_app
